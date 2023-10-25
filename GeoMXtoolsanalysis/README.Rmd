@@ -1,6 +1,6 @@
 ---
 title: "QC_Preprocessing_Differential_Expression"
-output: html_document
+output: github_document
 date: "2023-10-25"
 ---
 
