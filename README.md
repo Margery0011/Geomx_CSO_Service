@@ -153,6 +153,7 @@ Also, there is no Lane numbers
 
 ## Change the fastq names
 
+From page 42 of the GeoMx NGS Readout User Manual: The GeoMx NGS Pipeline looks for FASTQ files with  a naming structure such as DSP-1001250001985-A-A02_S2_L001_R1_001.fastq.gz where DSP-1001250001985-A-A02 = Sample ID matching Configuration file, SeqCodeIndices.csv, or Sample ID Translator File. S2 = Sample sheet number. L001 = Lane number (include even if your flow cell had only 1 lane). R1 = Forward or reverse, read 1 or 2. 001 = Should always be 001. The suffix .fastq.gz indicates a compressed file.
 
 ```
 for file in *DSP-*.fastq.gz; do
