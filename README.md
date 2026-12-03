@@ -1,79 +1,33 @@
-
-
-# GeoMX Pipeline
+# GeoMx NGS Processing Notes
 
 ## Files
 
-### Fastq Files provided by Hartwell
+### FASTQ files provided by the sequencing core
 
-FASTQ files from project **plummgrp_302506_Amplicon_premade** have been copied to 
+FASTQ files for each project are copied to the institutional data-distribution share. Access paths follow this pattern:
 
-`Z:\ResearchHome\Departments\HartwellCenter\PI_data_distribution\plummgrp\GSF\plummgrp_302506_Amplicon_premade`
+- Windows: `Z:\ResearchHome\Departments\<CORE>\PI_data_distribution\<LAB>\<CORE_SUBDIR>\<PROJECT_DIR>`
+- macOS: `smb://<server>/<core_share>/PI_data_distribution/<LAB>/<CORE_SUBDIR>/<PROJECT_DIR>`
+- Cluster: `/research/dept/<core>/PI_data_distribution/<LAB>/<CORE_SUBDIR>/<PROJECT_DIR>`
 
-Mac users can access data from: 
-`smb://jude.stjude.org/hartwellcenter/PI_data_distribution/plummgrp/GSF/plummgrp_302506_Amplicon_premade`
+Working copies of the FASTQ files are kept on the group server under:
 
-Cluster users can access data from: 
+`<DATA_ROOT>/<PROJECT_DIR>`
 
-`/research/dept/hart/PI_data_distribution/plummgrp/GSF/plummgrp_302506_Amplicon_premade`
+Replace `<DATA_ROOT>` and `<PROJECT_DIR>` with the values for the run being processed.
 
-Fastq files in the server: 
+## Runs
 
-`/mnt/plummergrp/GSF`
+Four sequencing runs were processed. Each is referred to below as Run A–D; substitute the actual project directory when running the commands.
 
+### Run A
 
-## Folder:
+- FASTQ file count: 292
+- FASTQ filenames look like: `<PREFIX>_DSP-<SLIDE_ID>-A-B07_G_S19_L001_R1_001.fastq.gz`
+- Rename to: `DSP-<SLIDE_ID>-A-B07_G_S19_L001_R1_001.fastq.gz`
+- Config file: `<RUN_A_CONFIG>.ini`
 
-### plummgrp_301623_Amplicon_premade-1
-
-- Fastq files number: 292
-
-- Fastq files names are like: `AAW0013-2_DSP-1001660020497-A-B07_G_S19_L001_R1_001.fastq.gz` 
-
-- Name should be changed to `DSP-1001660020497-A-B07_G_S19_L001_R1_001.fastq.gz`
-
-- ini files: `HC 27Jun23 RB-22-017 RB-19-056 plus pos control_20230630T1441_GNP_config`
-
-```
-[Sequencing]
-platform = "NovaSeq 6000"
-readPattern = "27x27"
-libraryPrep = "Direct_PCR"
-
-[Processing_v2]
-dcc-metadata = false
-save-interim-files = false
-quality-trim-score = 20
-2color-trimming = True
-adapter1 = AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC
-adapter2 = AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
-adapter-trim-match-length = 10
-adapter-trim-max-mismatch = 3
-barcode-max-mismatch = 1
-stitching-max-mismatch = 2
-dedup-hd = 1
-threads = 4
-```
-
-```
-[AOI_List]
-DSP-1001660020497-A-A01 = 1001660020497,A01,0.00
-DSP-1001660020497-A-A02 = 1001660020497,A02,2997.85
-DSP-1001660020497-A-A03 = 1001660020497,A03,1350.17
-DSP-1001660020497-A-A04 = 1001660020497,A04,2629.27
-```
-
-### plummgrp_301625_Amplicon_premade-1
-
-- Fastq files number: 194
-
-- Fastq files names are like: `AAW0021-3_DSP-1001660014367-B-A04_N_S97_L001_R2_001.fastq.gz` 
-
-- Name should be changed to `DSP-1001660014367-B-A04_N_S97_L001_R2_001.fastq.gz`
-
-- ini files: `Hannah Run 1 005 and 004_20230707T1533_GNP_config`
-
-```
+```ini
 [Sequencing]
 platform = "NovaSeq 6000"
 readPattern = "27x27"
@@ -94,22 +48,53 @@ dedup-hd = 1
 threads = 4
 
 [AOI_List]
-DSP-1001660014367-B-A01 = 1001660014367,A01,0.00
-DSP-1001660014367-B-A02 = 1001660014367,A02,61872.31
-DSP-1001660014367-B-A03 = 1001660014367,A03,34293.14
+DSP-<SLIDE_ID>-A-A01 = <SLIDE_ID>,A01,0.00
+DSP-<SLIDE_ID>-A-A02 = <SLIDE_ID>,A02,2997.85
+DSP-<SLIDE_ID>-A-A03 = <SLIDE_ID>,A03,1350.17
+DSP-<SLIDE_ID>-A-A04 = <SLIDE_ID>,A04,2629.27
 ```
 
-### plummgrp_302506_Amplicon_premade-1
+### Run B
 
-- Fastq files number: 276
+- FASTQ file count: 194
+- FASTQ filenames look like: `<PREFIX>_DSP-<SLIDE_ID>-B-A04_N_S97_L001_R2_001.fastq.gz`
+- Rename to: `DSP-<SLIDE_ID>-B-A04_N_S97_L001_R2_001.fastq.gz`
+- Config file: `<RUN_B_CONFIG>.ini`
 
-- Fastq files names are like: `2621123_TB-20-11133_HC002_DSP-1001660014365-C-D04_S64_L001_R2_001.fastq.gz` 
+```ini
+[Sequencing]
+platform = "NovaSeq 6000"
+readPattern = "27x27"
+libraryPrep = "Direct_PCR"
 
-- Name should be changed to `DSP-1001660014365-C-D04_S64_L001_R2_001.fastq.gz`
+[Processing_v2]
+dcc-metadata = false
+save-interim-files = false
+quality-trim-score = 20
+2color-trimming = True
+adapter1 = AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC
+adapter2 = AGATCGGAAGAGCGTCGTGTAGGGAAAGAGTGT
+adapter-trim-match-length = 10
+adapter-trim-max-mismatch = 3
+barcode-max-mismatch = 1
+stitching-max-mismatch = 2
+dedup-hd = 1
+threads = 4
 
-- ini files: `17730, 17527, 11133, 16884_20230715T0118_GNP_config`
-
+[AOI_List]
+DSP-<SLIDE_ID>-B-A01 = <SLIDE_ID>,A01,0.00
+DSP-<SLIDE_ID>-B-A02 = <SLIDE_ID>,A02,61872.31
+DSP-<SLIDE_ID>-B-A03 = <SLIDE_ID>,A03,34293.14
 ```
+
+### Run C
+
+- FASTQ file count: 276
+- FASTQ filenames look like: `<PREFIX>_DSP-<SLIDE_ID>-C-D04_S64_L001_R2_001.fastq.gz`
+- Rename to: `DSP-<SLIDE_ID>-C-D04_S64_L001_R2_001.fastq.gz`
+- Config file: `<RUN_C_CONFIG>.ini`
+
+```ini
 [Sequencing]
 platform = "NextSeq 500/550"
 readPattern = "27x27"
@@ -130,65 +115,65 @@ dedup-hd = 1
 threads = 4
 
 [AOI_List]
-DSP-1001660014365-C-A01 = 1001660014365,A01,0.00
-DSP-1001660014365-C-A02 = 1001660014365,A02,92792.71
-DSP-1001660014365-C-A03 = 1001660014365,A03,103365.88
+DSP-<SLIDE_ID>-C-A01 = <SLIDE_ID>,A01,0.00
+DSP-<SLIDE_ID>-C-A02 = <SLIDE_ID>,A02,92792.71
+DSP-<SLIDE_ID>-C-A03 = <SLIDE_ID>,A03,103365.88
 ```
 
-### plummgrp_304532_Amplicon_premade-1
+### Run D
 
-- Fastq files number: 108
+- FASTQ file count: 108
+- FASTQ filenames look like: `<PREFIX>_<SLIDE_ID>-D-A03_S2_L001_R1_001.fastq.gz`
+- Rename to: `DSP-<SLIDE_ID>-D-A03_S2_L001_R1_001.fastq.gz`
+- Config file: not available
 
-- Fastq files names are like: `2633949_TB_23_04981_1001660014078-D-A03_S2_L001_R1_001.fastq.gz` 
+Note the two differences from the other runs: the `DSP` prefix is missing from the filenames, and there is no lane number.
 
-Sligntly different, no `DSP` in the names 
-Also, there is no Lane numbers
+## Pipelines
 
-- Name should be changed to `DSP-1001660014078-D-A03_S2_L001_R1_001.fastq.gz`
+### Renaming the FASTQ files
 
-- ini files: ``
-  
+For runs where `DSP-` is already present in the filename, strip everything before it:
 
-# Piplines 
-
-## Change the fastq names
-
-From page 42 of the GeoMx NGS Readout User Manual: The GeoMx NGS Pipeline looks for FASTQ files with  a naming structure such as DSP-1001250001985-A-A02_S2_L001_R1_001.fastq.gz where DSP-1001250001985-A-A02 = Sample ID matching Configuration file, SeqCodeIndices.csv, or Sample ID Translator File. S2 = Sample sheet number. L001 = Lane number (include even if your flow cell had only 1 lane). R1 = Forward or reverse, read 1 or 2. 001 = Should always be 001. The suffix .fastq.gz indicates a compressed file.
-
-```
+```bash
 for file in *DSP-*.fastq.gz; do
     new_name="${file#*DSP-}"
     mv "$file" "DSP-$new_name"
 done
 ```
-```
-for file in *_1001660014078*.fastq.gz; do
-    # Extract the portion of the filename starting with 1001660014078
-    name_part="${file#*_1001660014078}"
-    # Prepend DSP- and append the extracted portion
-    new_name="DSP-1001660014078${name_part}"
+
+For Run D, where the `DSP` prefix is absent, match on the slide ID and prepend it:
+
+```bash
+SLIDE_ID=<SLIDE_ID>
+
+for file in *_"${SLIDE_ID}"*.fastq.gz; do
+    # Keep the portion of the filename from the slide ID onward
+    name_part="${file#*_${SLIDE_ID}}"
+    # Prepend the DSP- prefix
+    new_name="DSP-${SLIDE_ID}${name_part}"
     mv "$file" "$new_name"
 done
-
 ```
-## Run pipeline
 
-```
-geomxngspipeline --in=/mnt/plummergrp/GSF/plummgrp_302506_Amplicon_premade-1 \ #path to fastqfiles 
-    --out=/mnt/plummergrp/Yutian/Geomxworkdir/all_results_new_sep/results_302506 \ #output path
-    --ini=/mnt/plummergrp/GSF/'17730, 17527, 11133, 16884_20230715T0118_GNP_config.ini' #path to configuration files
-    --save-interim-files=true 
+### Running the pipeline
+
+```bash
+geomxngspipeline \
+    --in=<DATA_ROOT>/<PROJECT_DIR> \              # path to FASTQ files
+    --out=<RESULTS_ROOT>/<RUN_RESULTS_DIR> \      # output path
+    --ini=<CONFIG_ROOT>/<RUN_CONFIG>.ini \        # path to configuration file
+    --save-interim-files=true \
     --threads=4
 ```
 
-Output results are saved at : `/mnt/plummergrp/Yutian/Geomxworkdir/all_results_new_sep/`
+Results are written to `<RESULTS_ROOT>/`, one subdirectory per run.
 
-run time: 
+### Run times
 
-2023-09-05 14:46:17.1201 Info All done in 1117551 ms 
+| Run | Wall time |
+| --- | --- |
+| Run C | 1,117,551 ms (~18.6 min) |
+| Run B | 216,483 ms (~3.6 min) |
 
-```
- geomxngspipeline --in=/mnt/plummergrp/GSF/plummgrp_301625_Amplicon_premade-1 --out=/mnt/plummergrp/Yutian/Geomxworkdir/all_results_new_sep/results_301625 --ini=/mnt/plummergrp/GSF/inifiles/'Hannah Run 1 005 and 004_20230707T1533_GNP_config.ini'  --save-interim-files=true --threads=4
-```
-- 2023-09-05 15:12:49.8778 Info All done in 216483 ms 
-
+Both were run with `--threads=4` and `--save-interim-files=true`.
